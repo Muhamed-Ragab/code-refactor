@@ -1,0 +1,35 @@
+{
+  "skill_name": "code-refactor",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Rename the file components/CustomerList.tsx to components/CustomerTable.tsx and update all imports across the codebase",
+      "expected_output": "File renamed successfully, all imports updated, TypeScript compiles without errors",
+      "files": ["src/components/CustomerList.tsx"]
+    },
+    {
+      "id": 2,
+      "prompt": "Move the file src/hooks/useInventory.ts to src/features/inventory/hooks/useInventory.ts and update all imports",
+      "expected_output": "File moved successfully, all imports updated with new relative paths, TypeScript compiles",
+      "files": ["src/hooks/useInventory.ts"]
+    },
+    {
+      "id": 3,
+      "prompt": "Split src/utils/formatters.ts into separate files: src/utils/dateFormatter.ts, src/utils/currencyFormatter.ts, and src/utils/stringFormatter.ts based on the type of formatting function",
+      "expected_output": "Original file split into multiple focused files, all imports updated in the codebase",
+      "files": ["src/utils/formatters.ts"]
+    },
+    {
+      "id": 4,
+      "prompt": "Analyze this large file and suggest the best refactoring strategy. The file has 450 lines and contains both a component and hooks: src/features/inventory/components/InventoryPage.tsx",
+      "expected_output": "Strategy analysis showing file should be split (SPLIT_FILE strategy), extract hooks to separate files, component stays in main file",
+      "files": ["src/features/inventory/components/InventoryPage.tsx"]
+    },
+    {
+      "id": 5,
+      "prompt": "Make this component pure by extracting the internal state and side effects: The component has useState for form fields and useEffect for data fetching. Refactor to use a custom hook and make the component receive data via props.",
+      "expected_output": "Custom hook created for data fetching, component now pure receiving props, all state managed externally",
+      "files": []
+    }
+  ]
+}
